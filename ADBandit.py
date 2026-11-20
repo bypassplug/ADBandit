@@ -54,8 +54,9 @@ MENU_OPTIONS = [
     ("25", "🔓", "Remove Passcode",       "Remove the device lock (requires root)"),
     ("26", "⌨️",  "Key Events",            "Send button presses / key events"),
     ("27", "🪟", "Current Event",         "Show the current foreground activity"),
-    ("28", "⬆️",  "Update",                "Update the Bypassplug framework"),
-    ("29", "🚪", "Exit",               "Stop the server and exit"),
+    ("28", "⬆️",  "Scrcpy",                "Start Scrcpy for screen mirroring"),
+    ("29", "⬆️",  "Update",                "Update the Bypassplug framework"),
+    ("30", "🚪", "Exit",               "Stop the server and exit"),
 ]
 
 
@@ -113,7 +114,7 @@ def main():
             functions.run_advanced_query()
             option = prompt_main()
 
-        if option == '3':
+        elif option == '3':
             functions.connected_devices(device_name)
             option = prompt_main()
 
@@ -214,13 +215,17 @@ def main():
             option = prompt_main()
 
         elif option == '28':
+            functions.launch_scrcpy(device_name)
+            option = prompt_main()
+
+        elif option == '29':
             functions.update()
             option = prompt_main()
 
         elif option == '':
             option = prompt_main()
 
-        elif option == '29':
+        elif option == '30':
             functions.stop_server()
             raise SystemExit
 

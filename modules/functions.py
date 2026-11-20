@@ -2,6 +2,11 @@ import os
 import sys
 import time as t
 
+#scrcpy 
+import shutil
+import platform
+import subprocess
+
 from rich.console import Console
 from rich.table import Table
 from rich.prompt import Prompt
@@ -283,7 +288,7 @@ def remove_passcode(device_name):
 
 def key_events(device_name):
     if not device_name:
-        info("No devices connected.")
+        not_connected()
     else:
         keycodes = Table(box=box.MINIMAL, show_header=True, header_style="bold green")
         keycodes.add_column("Code", style="red", justify="right")
@@ -312,6 +317,71 @@ def stop_server():
     run_quiet("adb disconnect")
     run_quiet("adb kill-server")
     info("Bypassplug Server stopped.")
+
+def _find_scrcpy_executable():
+    """Localiza el binario de scrcpy. Devuelve la ruta o None."""
+    # 1. Variable de entorno, si el usuario la define
+    env_path = os.environ.get("SCRCPY_PATH")
+    if env_path and os.path.isfile(env_path):
+        return env_path
+
+    # 2. En el PATH del sistema
+    for name in ("scrcpy", "scrcpy.exe"):
+        found = shutil.which(name)
+        if found:
+            return found
+
+    # 3. Rutas típicas de instalación según el SO
+    candidates = []
+    if platform.system() == "Windows":
+        local = os.environ.get("LOCALAPPDATA", "")
+        candidates += [
+            r"C:\Program Files\scrcpy\scrcpy.exe",
+            r"C:\Program Files (x86)\scrcpy\scrcpy.exe",
+            os.path.join(local, "Programs", "scrcpy", "scrcpy.exe"),
+            os.path.join(os.environ.get("USERPROFILE", ""),
+                         "scoop", "apps", "scrcpy", "current", "scrcpy.exe"),
+            r"C:\ProgramData\chocolatey\bin\scrcpy.exe",
+        ]
+    else:
+        candidates += [
+            "/usr/bin/scrcpy",
+            "/usr/local/bin/scrcpy",
+            "/opt/homebrew/bin/scrcpy",
+        ]
+
+    for path in candidates:
+        if path and os.path.isfile(path):
+            return path
+
+    return None
+
+def launch_scrcpy(device_id=None):
+    """Lanza scrcpy para ver y controlar el dispositivo en vivo."""
+    # --- ARREGLO: salir pronto si no hay dispositivo ---
+    if not device_id:
+        console.print("[bold red]No hay dispositivo seleccionado.[/] "
+                      "Selecciona uno antes de lanzar scrcpy.")
+        return False
+
+    executable = _find_scrcpy_executable()
+    if not executable:
+        console.print(
+            "[bold red]scrcpy no encontrado.[/] Instálalo "
+            "(https://github.com/Genymobile/scrcpy) o define la variable "
+            "de entorno [cyan]SCRCPY_PATH[/] con la ruta al ejecutable."
+        )
+        return False
+
+    cmd = [executable, "-s", device_id]
+
+    console.print(f"[#8b5cf6]Lanzando scrcpy para[/] [bold]{device_id}[/]...")
+    try:
+        result = subprocess.call(cmd)
+        return result == 0
+    except FileNotFoundError:
+        console.print("[bold red]No se pudo ejecutar scrcpy.[/]")
+        return False
 
 
 # ═══════════════════════════════════════════════════════════════════════════════

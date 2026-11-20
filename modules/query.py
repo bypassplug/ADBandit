@@ -5,7 +5,7 @@ import shodan
 from dotenv import load_dotenv
 
 QUERY = "Android Debug Bridge"
-OUTPUT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output.txt")
+OUTPUT_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "output.txt")
 
 
 def get_api():
@@ -29,7 +29,7 @@ def _format_line(match):
     ip = match.get("ip_str", "n/a")
     hostnames = ", ".join(match.get("hostnames", [])) or "n/a"
     os_name = match.get("os") or "n/a"
-    return f"{ip} - {hostnames} - {os_name}"
+    return f"{ip}:5555 - {hostnames} - {os_name}"
 
 
 def _save_results(lines):
@@ -39,7 +39,7 @@ def _save_results(lines):
         f.write("\n".join(lines))
         if lines:
             f.write("\n")
-    print(f"Saved {len(lines)} results to {OUTPUT_FILE}")
+    print(f"Saved results in root folder (output.txt)")
 
 
 def simple_query(api):
