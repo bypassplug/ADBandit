@@ -27,7 +27,9 @@ them over Wi-Fi. It combines reconnaissance and device control behind one menu:
   app install/extraction, file and screen capture, logcat/dumpsys recon, port
   forwarding, and root-gated actions.
 
-
+<p align="center">
+  <img src="assets/menu.png" alt="ADBandit" width="600">
+</p>
 
 ## Disclaimer
 
