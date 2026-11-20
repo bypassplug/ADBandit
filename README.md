@@ -1,5 +1,3 @@
-<h1 align="center">ADBandit</h1>
-
 <p align="center">
   <img src="assets/logo.png" alt="ADBandit" width="600">
 </p>
