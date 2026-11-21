@@ -28,6 +28,87 @@ def run_quiet(cmd):
     os.system(cmd + " >> " + DEVNULL + " 2>&1")
 
 
+def _is_valid_adb(executable_path):
+    """Verify that the binary actually executes and is genuine ADB."""
+    try:
+        startupinfo = None
+        if platform.system() == "Windows":
+            startupinfo = subprocess.STARTUPINFO()
+            startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+
+        result = subprocess.run(
+            [executable_path, "version"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            timeout=3,
+            startupinfo=startupinfo,
+        )
+        return result.returncode == 0 and "Android Debug Bridge" in result.stdout
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def is_adb_installed():
+    """Check if ADB is installed and working properly on the system."""
+
+    adb_in_path = shutil.which("adb") or shutil.which("adb.exe")
+    if adb_in_path and _is_valid_adb(adb_in_path):
+        return True
+
+    if platform.system() == "Windows":
+        candidate_paths = []
+
+        
+        for env_var in ("ANDROID_HOME", "ANDROID_SDK_ROOT"):
+            sdk_path = os.environ.get(env_var)
+            if sdk_path:
+                candidate_paths.append(os.path.join(sdk_path, "platform-tools", "adb.exe"))
+
+        #Winregs
+        try:
+            import winreg
+            reg_paths = [
+                (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Android Studio", "SdkPath"),
+                (winreg.HKEY_CURRENT_USER, r"Software\Android Studio", "SdkPath"),
+                (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\WOW6432Node\Android SDK Tools", "Path"),
+            ]
+            for hkey, subkey, value_name in reg_paths:
+                try:
+                    with winreg.OpenKey(hkey, subkey) as key:
+                        sdk_path, _ = winreg.QueryValueEx(key, value_name)
+                        candidate_paths.append(os.path.join(sdk_path, "platform-tools", "adb.exe"))
+                except OSError:
+                    continue
+        except ImportError:
+            pass
+
+        local_app_data = os.environ.get("LOCALAPPDATA", "")
+        user_profile = os.environ.get("USERPROFILE", "")
+        program_files = os.environ.get("ProgramFiles", r"C:\Program Files")
+        program_files_x86 = os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")
+
+        candidate_paths.extend([
+            os.path.join(local_app_data, r"Android\Sdk\platform-tools\adb.exe"),
+            r"C:\adb\adb.exe",
+            r"C:\platform-tools\adb.exe",
+            r"C:\Android\platform-tools\adb.exe",
+            os.path.join(program_files, r"Android\platform-tools\adb.exe"),
+            os.path.join(program_files_x86, r"Android\android-sdk\platform-tools\adb.exe"),
+            os.path.join(program_files_x86, r"Minimal ADB and Fastboot\adb.exe"),
+            os.path.join(user_profile, r"scoop\apps\adb\current\adb.exe"),
+            r"C:\ProgramData\chocolatey\bin\adb.exe",
+        ])
+
+        # Validar cada candidato encontrado
+        for path in candidate_paths:
+            if os.path.isfile(path) and _is_valid_adb(path):
+                return True
+
+    return False
+
+
+
 def set_window_title(title):
     """Set the terminal window title (cmd.exe on Windows, ANSI elsewhere)."""
     if os.name == "nt":

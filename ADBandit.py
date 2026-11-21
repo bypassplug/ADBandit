@@ -1,3 +1,4 @@
+import os
 import time as t
 
 from rich.console import Console
@@ -7,6 +8,13 @@ from rich.prompt import Prompt
 from rich import box
 
 from modules import functions
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  TODO: Add ADB Autoinstaller
+#  TODO: Support USB and TCP/IP  
+# ═══════════════════════════════════════════════════════════════════════════════
 
 # ═══════════════════════════════════════════════════════════════════════════════
 #  BRANDING PALETTE  (sunset / synthwave colors taken from the ADBandit logo)
@@ -85,13 +93,30 @@ def render_menu():
         )
     )
 
-
 def prompt_main():
     return Prompt.ask(
         f"[{C_PINK}]Bypassplug[{C_PURPLE}]([{C_ORANGE}]main_menu[{C_PURPLE}])[white] >[/white]",
         default="",
         show_default=False,
     ).strip()
+
+def check_adb():
+    if functions.is_adb_installed():
+        return
+
+    while True:
+        resp = console.input(
+            f"[{C_PINK}]ADB not installed. Do you want to install it? (Y/n)[/] "
+        )
+        if resp == "Y":
+            bat = os.path.join(BASE_DIR, "install_adb.bat")
+            os.system(f'"{bat}"')
+            console.print(
+                f"[{C_ORANGE}]Installation started. Restart ADBandit once it finishes.[/]"
+            )
+            raise SystemExit
+        elif resp == "n":
+            raise SystemExit
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -100,6 +125,8 @@ def prompt_main():
 
 def main():
     global device_name
+
+    check_adb()
 
     render_menu()
     option = prompt_main()
