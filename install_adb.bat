@@ -8,11 +8,11 @@ if %errorLevel% neq 0 (
 )
 
 echo Downloading Android Platform Tools (ADB)...
-powershell -Command "Invoke-WebRequest -Uri 'https://google.com' -OutFile '$env:TEMP\adb.zip'"
+powershell -Command "Invoke-WebRequest -Uri 'https://dl.google.com/android/repository/platform-tools-latest-windows.zip' -OutFile '%TEMP%\adb.zip'"
 
 echo Extracting to C:\adb...
 if not exist "C:\adb" mkdir "C:\adb"
-powershell -Command "Expand-Archive -Path '$env:TEMP\adb.zip' -DestinationPath '$env:TEMP\adb_extract' -Force"
+powershell -Command "Expand-Archive -Path '%TEMP%\adb.zip' -DestinationPath '%TEMP%\adb_extract' -Force"
 xcopy /s /y /q "%TEMP%\adb_extract\platform-tools\*" "C:\adb\" >nul
 
 :: Clean up temp files
