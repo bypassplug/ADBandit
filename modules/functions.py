@@ -174,7 +174,7 @@ def connect():
         device_name = prompt_sub("connect_device")
     except KeyboardInterrupt:
         return None
-    if device_name in ('', '27'):
+    if not device_name:
         return None
     os.system("adb connect " + device_name + ":5555")
     return device_name
