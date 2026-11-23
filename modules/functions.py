@@ -176,7 +176,7 @@ def connect():
         return None
     if not device_name:
         return None
-    os.system("adb connect " + device_name + ":5555")
+    os.system(f"adb connect {device_name}:5555")
     return device_name
 
 
@@ -184,7 +184,7 @@ def shell(device_name):
     if not device_name:
         info("Couldn't connect to device.")
     else:
-        os.system("adb -s " + device_name + " shell")
+        os.system(f"adb -s {device_name} shell")
 
 
 def install_apk(device_name):
@@ -193,7 +193,7 @@ def install_apk(device_name):
     else:
         info("Enter the apk location.")
         apk_location = prompt_sub("apk_install")
-        os.system("adb -s " + device_name + " install " + apk_location)
+        os.system(f'adb -s {device_name} install "{apk_location}"')
         console.print("[green]Apk Installed.[/green]")
 
 
@@ -202,20 +202,20 @@ def screen_record(device_name):
         info("Couldn't connect to device.")
     else:
         info("Video recording started.")
-        os.system("adb -s " + device_name + " shell screenrecord /sdcard/screen.mp4")
+        os.system(f"adb -s {device_name} shell screenrecord /sdcard/screen.mp4")
         info("Enter the directory where you want to save the video.")
         place_location = prompt_sub("screen_record")
-        os.system("adb -s " + device_name + " pull /sdcard/screen.mp4 " + place_location)
+        os.system(f'adb -s {device_name} pull /sdcard/screen.mp4 "{place_location}"')
 
 
 def screenshot(device_name):
     if not device_name:
         info("Couldn't connect to device.")
     else:
-        os.system("adb -s " + device_name + " shell screencap /sdcard/screen.png")
+        os.system(f"adb -s {device_name} shell screencap /sdcard/screen.png")
         info("Enter the location where you want to save the screenshot.")
         place_location = prompt_sub("screenshot")
-        os.system("adb -s " + device_name + " pull /sdcard/screen.png " + place_location)
+        os.system(f'adb -s {device_name} pull /sdcard/screen.png "{place_location}"')
 
 
 def restart_server():
@@ -234,14 +234,14 @@ def pull_files(device_name):
         file_location = prompt_sub("file_pull")
         info("Enter a location to save the file.")
         place_location = prompt_sub("file_pull")
-        os.system("adb -s " + device_name + " pull " + file_location + " " + place_location)
+        os.system(f'adb -s {device_name} pull "{file_location}" "{place_location}"')
 
 
 def reboot(device_name):
     if not device_name:
         not_connected()
     else:
-        os.system("adb -s " + device_name + " reboot ")
+        os.system(f"adb -s {device_name} reboot")
 
 
 def uninstall_app(device_name):
@@ -250,28 +250,28 @@ def uninstall_app(device_name):
     else:
         info("Enter a package name.")
         package_name = prompt_sub("app_delete")
-        os.system("adb -s " + device_name + " uninstall " + package_name)
+        os.system(f"adb -s {device_name} uninstall {package_name}")
 
 
 def logcat(device_name):
     if not device_name:
         not_connected()
     else:
-        os.system("adb -s " + device_name + " logcat ")
+        os.system(f"adb -s {device_name} logcat")
 
 
 def system_dump(device_name):
     if not device_name:
         not_connected()
     else:
-        os.system("adb -s " + device_name + " shell dumpsys")
+        os.system(f"adb -s {device_name} shell dumpsys")
 
 
 def list_apps(device_name):
     if not device_name:
         not_connected()
     else:
-        os.system("adb -s " + device_name + " shell pm list packages -f")
+        os.system(f"adb -s {device_name} shell pm list packages -f")
 
 
 def run_app(device_name):
@@ -280,7 +280,7 @@ def run_app(device_name):
     else:
         info("Enter a package name.")
         package_name = prompt_sub("app_run")
-        os.system("adb -s " + device_name + " shell monkey -p " + package_name + " -v 500")
+        os.system(f"adb -s {device_name} shell monkey -p {package_name} -v 500")
 
 
 def port_forward(device_name):
@@ -291,15 +291,15 @@ def port_forward(device_name):
         port_device = prompt_sub("port_forward")
         info("Enter a port to forward it to.")
         forward_port = prompt_sub("port_forward")
-        os.system("adb -s " + device_name + " forward tcp:" + port_device + " tcp:" + forward_port)
+        os.system(f"adb -s {device_name} forward tcp:{port_device} tcp:{forward_port}")
 
 
 def wpa_supplicant(device_name):
     try:
         info("Enter where you would like to save the file.")
         location = prompt_sub("wpa_grub")
-        os.system("adb -s " + str(device_name) + " shell " + "su -c 'cp /data/misc/wifi/wpa_supplicant.conf /sdcard/'")
-        os.system("adb -s " + str(device_name) + " pull /sdcard/wpa_supplicant.conf " + location)
+        os.system(f"adb -s {device_name} shell su -c 'cp /data/misc/wifi/wpa_supplicant.conf /sdcard/'")
+        os.system(f'adb -s {device_name} pull /sdcard/wpa_supplicant.conf "{location}"')
     except KeyboardInterrupt:
         if not device_name:
             not_connected()
@@ -309,7 +309,7 @@ def mac_inet(device_name):
     if not device_name:
         not_connected()
     else:
-        os.system("adb -s " + device_name + " shell ip address show wlan0")
+        os.system(f"adb -s {device_name} shell ip address show wlan0")
 
 
 def export_apk(device_name):
@@ -318,26 +318,26 @@ def export_apk(device_name):
     else:
         info("Enter a package name.")
         package_name = prompt_sub("pull_apk")
-        os.system("adb -s " + device_name + " shell pm path " + package_name)
+        os.system(f"adb -s {device_name} shell pm path {package_name}")
         info("Enter the path to apk.")
         path = prompt_sub("pull_apk")
         info("Enter the location to store the apk.")
         location = prompt_sub("pull_apk")
-        os.system("adb -s " + device_name + " pull " + path + " " + location)
+        os.system(f'adb -s {device_name} pull "{path}" "{location}"')
 
 
 def battery(device_name):
     if not device_name:
         not_connected()
     else:
-        os.system("adb -s " + device_name + " shell dumpsys battery")
+        os.system(f"adb -s {device_name} shell dumpsys battery")
 
 
 def network_status(device_name):
     if not device_name:
         not_connected()
     else:
-        os.system("adb -s " + device_name + " shell netstat")
+        os.system(f"adb -s {device_name} shell netstat")
 
 
 def wifi_toggle(device_name):
@@ -352,7 +352,7 @@ def wifi_toggle(device_name):
             command = " shell svc wifi disable"
         else:
             command = " shell svc wifi enable"
-        os.system("adb -s " + device_name + command)
+        os.system(f"adb -s {device_name}{command}")
 
 
 def remove_passcode(device_name):
@@ -360,10 +360,10 @@ def remove_passcode(device_name):
         not_connected()
     else:
         console.rule("[red]REMOVING PASSWORD[/red]")
-        os.system("adb -s " + device_name + " shell su 0 'rm /data/system/gesture.key'")
-        os.system("adb -s " + device_name + " shell su 0 'rm /data/system/locksettings.db'")
-        os.system("adb -s " + device_name + " shell su 0 'rm /data/system/locksettings.db-wal'")
-        os.system("adb -s " + device_name + " shell su 0 'rm /data/system/locksettings.db-shm'")
+        os.system(f"adb -s {device_name} shell su 0 'rm /data/system/gesture.key'")
+        os.system(f"adb -s {device_name} shell su 0 'rm /data/system/locksettings.db'")
+        os.system(f"adb -s {device_name} shell su 0 'rm /data/system/locksettings.db-wal'")
+        os.system(f"adb -s {device_name} shell su 0 'rm /data/system/locksettings.db-shm'")
         console.rule("[red]REMOVING PASSWORD[/red]")
 
 
@@ -380,14 +380,14 @@ def key_events(device_name):
 
         info("Enter a keycode option number.")
         num = prompt_sub("keycode")
-        os.system("adb -s " + device_name + " shell input keyevent " + num)
+        os.system(f"adb -s {device_name} shell input keyevent {num}")
 
 
 def current_event(device_name):
     if not device_name:
         not_connected()
     else:
-        os.system("adb -s " + device_name + " shell dumpsys activity")
+        os.system(f"adb -s {device_name} shell dumpsys activity")
 
 
 def update():

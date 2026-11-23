@@ -5,7 +5,6 @@
 ## High priority
 
 - Fix `update()` (Windows)
-- Quote user paths in `os.system` calls
 - Support USB
 - Vuln Scan
 
