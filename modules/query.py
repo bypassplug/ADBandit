@@ -27,9 +27,10 @@ def get_api():
 def _format_line(match):
     """Build a single 'ip_str - hostnames - os' line from one API match."""
     ip = match.get("ip_str", "n/a")
-    hostnames = ", ".join(match.get("hostnames", [])) or "n/a"
+    port = match.get("port", 5555)
     os_name = match.get("os") or "n/a"
-    return f"{ip}:5555 - {hostnames} - {os_name}"
+    hostnames = ", ".join(match.get("hostnames", [])) or "n/a"
+    return f"{ip}:{port} - {hostnames} - {os_name}"
 
 
 def _save_results(lines):

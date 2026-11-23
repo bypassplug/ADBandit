@@ -11,7 +11,6 @@
 ## Medium priority
 
 - Make Shodan `QUERY` configurable
-- Use real match port in `_format_line`
 - `install_adb.bat`: success only if `adb.exe` exists
 
 ## Low priority
