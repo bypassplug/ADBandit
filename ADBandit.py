@@ -12,11 +12,6 @@ from modules import functions
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # ═══════════════════════════════════════════════════════════════════════════════
-#  TODO: Add ADB Autoinstaller
-#  TODO: Support USB and TCP/IP  
-# ═══════════════════════════════════════════════════════════════════════════════
-
-# ═══════════════════════════════════════════════════════════════════════════════
 #  BRANDING PALETTE  (sunset / synthwave colors taken from the ADBandit logo)
 # ═══════════════════════════════════════════════════════════════════════════════
 
@@ -44,7 +39,7 @@ MENU_OPTIONS = [
     ("7",  "📦", "Install APK",           "Install an apk on the device"),
     ("8",  "🎥", "Screen Record",         "Capture screen video on the device"),
     ("9",  "📸", "Screenshot",            "Take a screenshot on the device"),
-    ("10", "♻️",  "Restart Server",        "Restart the Bypassplug server"),
+    ("10", "♻️",  "Restart Server",        "Restart the ADBandit server"),
     ("11", "📂", "Pull Files",            "Pull files from the device"),
     ("12", "⏻",  "Reboot",                "Reboot / turn off the device"),
     ("13", "🗑️",  "Uninstall App",         "Delete an app by package name"),
@@ -63,7 +58,7 @@ MENU_OPTIONS = [
     ("26", "⌨️",  "Key Events",            "Send button presses / key events"),
     ("27", "🪟", "Current Event",         "Show the current foreground activity"),
     ("28", "⬆️",  "Scrcpy",                "Start Scrcpy for screen mirroring"),
-    ("29", "⬆️",  "Update",                "Update the Bypassplug framework"),
+    ("29", "⬆️",  "Update",                "Update the ADBandit framework"),
     ("30", "🚪", "Exit",               "Stop the server and exit"),
 ]
 
@@ -86,7 +81,7 @@ def render_menu():
     console.print(
         Panel(
             table,
-            title=f"[bold {C_BLUE}]Bypassplug Framework[/]",
+            title=f"[bold {C_BLUE}]ADBandit Framework[/]",
             subtitle=f"[{C_ORANGE}]Android Remote Access[/]",
             border_style=C_PURPLE,
             box=box.DOUBLE,
@@ -95,7 +90,7 @@ def render_menu():
 
 def prompt_main():
     return Prompt.ask(
-        f"[{C_PINK}]Bypassplug[{C_PURPLE}]([{C_ORANGE}]main_menu[{C_PURPLE}])[white] >[/white]",
+        f"[{C_PINK}]ADBandit[{C_PURPLE}]([{C_ORANGE}]main_menu[{C_PURPLE}])[white] >[/white]",
         default="",
         show_default=False,
     ).strip()
@@ -266,8 +261,8 @@ def main():
 # ═══════════════════════════════════════════════════════════════════════════════
 
 if __name__ == "__main__":
-    functions.set_window_title("Bypassplug Framework")
-    functions.info(f"[{C_ORANGE}]Starting bypassplug Server...")
+    functions.set_window_title("ADBandit Framework")
+    functions.info(f"[{C_ORANGE}]Starting ADBandit Server...")
     functions.run_quiet("adb tcpip 5555")
     t.sleep(1)
     console.clear()

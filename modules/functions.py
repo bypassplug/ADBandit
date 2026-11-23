@@ -219,7 +219,7 @@ def screenshot(device_name):
 
 
 def restart_server():
-    info("Restarting Bypassplug Server...")
+    info("Restarting ADBandit Server...")
     run_quiet("adb disconnect")
     run_quiet("adb kill-server")
     run_quiet("adb start-server")
@@ -397,7 +397,7 @@ def update():
 def stop_server():
     run_quiet("adb disconnect")
     run_quiet("adb kill-server")
-    info("Bypassplug Server stopped.")
+    info("ADBandit Server stopped.")
 
 def _find_scrcpy_executable():
     """Localiza el binario de scrcpy. Devuelve la ruta o None."""
