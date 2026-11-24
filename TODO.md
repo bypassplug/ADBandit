@@ -16,6 +16,5 @@
 ## Low priority
 
 - Add Linux/macOS ADB installer
-- Pin versions in `requirements.txt`
 - Add `LICENSE`
 - Add tests (`is_adb_installed`, `_format_line`, `get_max_results`)

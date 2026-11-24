@@ -1,3 +1,4 @@
-shodan
-python-dotenv
-rich
+# pip freeze | findstr /I "shodan python-dotenv rich"
+python-dotenv==1.2.4
+rich==15.0.0
+shodan==1.31.0
