@@ -23,5 +23,9 @@ echo Adding C:\adb to System PATH...
 powershell -Command "$p = [Environment]::GetEnvironmentVariable('Path', 'Machine'); if ($p -notlike '*C:\adb*') { [Environment]::SetEnvironmentVariable('Path', $p + ';C:\adb', 'Machine') }"
 
 echo.
-echo ADB installed successfully! You can close this window.
+if exist "C:\adb\adb.exe" (
+    echo ADB installed successfully! You can close this window.
+) else (
+    echo Installation FAILED. ADB was not found in C:\adb.
+)
 pause

@@ -11,10 +11,8 @@
 ## Medium priority
 
 - Make Shodan `QUERY` configurable
-- `install_adb.bat`: success only if `adb.exe` exists
 
 ## Low priority
 
 - Add Linux/macOS ADB installer
 - Add `LICENSE`
-- Add tests (`is_adb_installed`, `_format_line`, `get_max_results`)
